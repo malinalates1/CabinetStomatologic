@@ -1,0 +1,18 @@
+﻿@model CabinetStomatologic.Web.Models.Appointment
+
+<h2>Stergere programare</h2>
+
+<p>
+    Esti sigur ca vrei sa stergi aceasta programare?
+</p>
+
+<ul>
+    <li>Data: @Model.DataProgramare</li>
+    <li>Status: @Model.Status</li>
+</ul>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="AppointmentId" />
+    <button type="submit">Da, sterge</button>
+    <a asp-action="Index">Renunta</a>
+</form>

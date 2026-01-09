@@ -1,0 +1,14 @@
+﻿@model CabinetStomatologic.Web.Models.Doctor
+
+<h2>Stergere doctor</h2>
+
+<p>
+    Esti sigur ca vrei sa stergi doctorul:
+    <strong>@Model.Nume</strong>?
+</p>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="DoctorId" />
+    <button type="submit">Da, sterge</button>
+    <a asp-action="Index">Renunta</a>
+</form>

@@ -1,0 +1,27 @@
+﻿@model CabinetStomatologic.Web.Models.Patient
+
+<h2>Creeaza cont pacient</h2>
+
+<form method="post">
+    <div class="mb-3">
+        <label>Nume</label>
+        <input asp-for="Nume" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Prenume</label>
+        <input asp-for="Prenume" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Telefon</label>
+        <input asp-for="Telefon" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Email</label>
+        <input asp-for="Email" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Inregistreaza</button>
+</form>

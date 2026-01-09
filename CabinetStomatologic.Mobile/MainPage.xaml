@@ -1,0 +1,80 @@
+﻿<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="CabinetStomatologic.Mobile.MainPage"
+    Title="Cabinet Stomatologic">
+
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <!-- Titlu -->
+        <Label
+            Text="Cabinet Stomatologic"
+            FontSize="26"
+            FontAttributes="Bold"
+            HorizontalOptions="Center"
+            TextColor="{StaticResource Primary}" />
+
+        <!-- Lista doctori -->
+        <CollectionView ItemsSource="{Binding Doctors}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Frame
+                Padding="15"
+                Margin="0,8"
+                CornerRadius="12"
+                HasShadow="True">
+
+                        <VerticalStackLayout
+                    Spacing="8"
+                    HorizontalOptions="Center">
+
+                            <!-- Imagine doctor -->
+                            <Image
+    Source="{Binding ImageName}"
+    HeightRequest="80"
+    WidthRequest="80"
+    Aspect="AspectFill"
+    HorizontalOptions="Center" />
+
+
+                            <!-- Nume -->
+                            <Label
+                        Text="{Binding Nume}"
+                        FontSize="18"
+                        FontAttributes="Bold"
+                        HorizontalOptions="Center" />
+
+                            <!-- Specializare -->
+                            <Label
+                        Text="{Binding Specializare}"
+                        FontSize="14"
+                        TextColor="Gray"
+                        HorizontalOptions="Center" />
+
+                        </VerticalStackLayout>
+
+                    </Frame>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+
+        <Button Text="Vezi programările"
+   Clicked="OnAppointmentsClicked" />
+
+        <!-- Buton programare -->
+        <Button
+            Text="➕ Programare nouă"
+            BackgroundColor="{StaticResource Primary}"
+            TextColor="White"
+            CornerRadius="12"
+            HeightRequest="50" 
+             Clicked="OnAddAppointmentClicked" />
+
+     
+        
+ 
+
+
+    </VerticalStackLayout>
+</ContentPage>

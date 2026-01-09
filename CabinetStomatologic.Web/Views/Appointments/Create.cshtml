@@ -1,0 +1,47 @@
+﻿@model CabinetStomatologic.Web.Models.Appointment
+
+<h2>Adauga programare</h2>
+
+<form asp-action="Create" method="post">
+
+    <div>
+        <label>Data programare</label><br />
+        <input asp-for="DataProgramare" type="datetime-local" />
+    </div>
+
+    <div>
+        <label>Pacient</label><br />
+        <select asp-for="PatientId">
+            @foreach (var p in ViewBag.Patients)
+            {
+                <option value="@p.PatientId">
+                    @p.Nume @p.Prenume
+                </option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Doctor</label><br />
+        <select asp-for="DoctorId">
+            @foreach (var d in ViewBag.Doctors)
+            {
+                <option value="@d.DoctorId">
+                    @d.Nume
+                </option>
+            }
+        </select>
+    </div>
+
+    <div>
+        <label>Status</label><br />
+        <input asp-for="Status" />
+    </div>
+
+    <br />
+    <button type="submit">Salveaza</button>
+</form>
+
+<p>
+    <a asp-action="Index">Inapoi la lista</a>
+</p>

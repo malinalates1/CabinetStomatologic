@@ -1,0 +1,27 @@
+﻿@model List<CabinetStomatologic.Web.Models.Doctor>
+<h2>Doctorii cabinetului</h2>
+
+<a class="btn btn-primary mb-3" asp-action="Create">
+    + Adauga doctor
+</a>
+
+<table class="table table-bordered">
+
+    <tr>
+        <th>Nume</th>
+        <th>Specializare</th>
+        <th>Actiuni</th>
+    </tr>
+
+    @foreach (var d in Model)
+    {
+        <tr>
+            <td>@d.Nume</td>
+            <td>@d.Specializare</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@d.DoctorId">Edit</a> |
+                <a asp-action="Delete" asp-route-id="@d.DoctorId">Delete</a>
+            </td>
+        </tr>
+    }
+</table>

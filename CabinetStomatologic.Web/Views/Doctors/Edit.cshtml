@@ -1,0 +1,24 @@
+﻿@model CabinetStomatologic.Web.Models.Doctor
+
+<h2>Editeaza doctor</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="DoctorId" />
+
+    <div>
+        <label>Nume</label><br />
+        <input asp-for="Nume" />
+    </div>
+
+    <div>
+        <label>Specializare</label><br />
+        <input asp-for="Specializare" />
+    </div>
+
+    <br />
+    <button type="submit">Salveaza</button>
+</form>
+
+<p>
+    <a asp-action="Index">Inapoi la lista</a>
+</p>

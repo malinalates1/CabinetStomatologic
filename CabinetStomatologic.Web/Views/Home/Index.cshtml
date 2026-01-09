@@ -1,0 +1,59 @@
+﻿@{
+    ViewData["Title"] = "Acasa";
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">
+        Panou de administrare – Cabinet Stomatologic
+    </h2>
+
+    <p class="text-center text-muted mb-5">
+        Selecteaza modulul dorit
+    </p>
+
+    <div class="row text-center">
+
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <h4>🦷 Doctori</h4>
+                <p class="text-muted">
+                    Gestionare medici si specializari
+                </p>
+                <a class="btn btn-primary"
+                   asp-controller="Doctors"
+                   asp-action="Index">
+                    Acceseaza
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <h4>👤 Pacienti</h4>
+                <p class="text-muted">
+                    Gestionare pacienti
+                </p>
+                <a class="btn btn-primary"
+                   asp-controller="Patients"
+                   asp-action="Index">
+                    Acceseaza
+                </a>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow p-4">
+                <h4>📅 Programari</h4>
+                <p class="text-muted">
+                    Gestionare programari
+                </p>
+                <a class="btn btn-primary"
+                   asp-controller="Appointments"
+                   asp-action="Index">
+                    Acceseaza
+                </a>
+            </div>
+        </div>
+
+    </div>
+</div>

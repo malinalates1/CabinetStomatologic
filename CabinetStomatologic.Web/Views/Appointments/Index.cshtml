@@ -1,0 +1,37 @@
+﻿@model List<CabinetStomatologic.Web.Models.Appointment>
+
+<h2 class="mb-4">Calendar Programări</h2>
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">
+        + Adaugă programare
+    </a>
+</div>
+
+
+<div id="calendar"></div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('calendar');
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                initialView: 'dayGridMonth',
+                locale: 'ro',
+                height: 650,
+                events: '/Appointments/GetCalendarEvents',
+
+                eventClick: function(info) {
+                    info.jsEvent.preventDefault();
+                    if (info.event.url) {
+                        window.location.href = info.event.url;
+                    }
+                }
+            });
+
+            calendar.render();
+        });
+    </script>
+}

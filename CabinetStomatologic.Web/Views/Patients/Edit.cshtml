@@ -1,0 +1,36 @@
+﻿@model CabinetStomatologic.Web.Models.Patient
+
+<h2>Editeaza pacient</h2>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="PatientId" />
+
+    <div>
+        <label>Nume</label><br />
+        <input asp-for="Nume" />
+    </div>
+
+    <div>
+        <label>Prenume</label><br />
+        <input asp-for="Prenume" />
+    </div>
+
+    <div>
+        <label>Telefon</label><br />
+        <input asp-for="Telefon" />
+    </div>
+
+    <div>
+        <label>Email</label><br />
+        <input asp-for="Email" />
+    </div>
+
+    <br />
+    <button type="submit">Salveaza modificarile</button>
+
+</form>
+
+<p>
+    <a asp-action="Index">Inapoi la lista</a>
+</p>

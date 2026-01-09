@@ -1,0 +1,28 @@
+﻿@model CabinetStomatologic.Web.Models.Appointment
+
+<h2>Programare online</h2>
+
+<form method="post">
+
+    <div class="mb-3">
+        <label>Data dorita</label>
+        <input asp-for="DataProgramare" type="datetime-local" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label>Doctor</label>
+        <select asp-for="DoctorId" class="form-control">
+            @foreach (var d in ViewBag.Doctors)
+            {
+                <option value="@d.DoctorId">@d.Nume</option>
+            }
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label>ID Pacient</label>
+        <input asp-for="PatientId" class="form-control" />
+    </div>
+
+    <button class="btn btn-success">Trimite cererea</button>
+</form>
